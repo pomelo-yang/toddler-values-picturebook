@@ -2,10 +2,10 @@
 """绘本交付前全盘自检：页数、尺寸、插图、文字完整性、越界、拼音规则。
 
 用法：
-  python selfcheck.py --config book.json --pdf out.pdf [--work out_dir] [--json report.json]
+  python selfcheck.py --config book.json --pdf out.pdf [--work out_dir] [--json report.json] [--bleed 3]
 
 检查项（FAIL 必须修复后才能交付）：
-  1. 页数 == pages 数量；单页尺寸符合 paper（A5 148x210 / A4 210x297）
+  1. 页数 == pages 数量；单页尺寸符合 paper 加出血（A5 148x210 / A4 210x297，出血每边 bleed_mm）
   2. 每页含 >=1 张插图（image xobject）
   3. 文本层包含 config 每一行正文的全部字符（截断/缺字检测，如 WHO 只剩 WH）
   4. 所有文字节点在页面安全区内，无越界
@@ -44,6 +44,7 @@ def main():
     ap.add_argument("--pdf", required=True)
     ap.add_argument("--work", default=None)
     ap.add_argument("--json", default=None)
+    ap.add_argument("--bleed", type=float, default=None, help="出血毫米数，须与渲染时一致；默认取 config 的 bleed_mm")
     a = ap.parse_args()
 
     cfg = json.load(open(a.config, encoding="utf-8"))
@@ -65,9 +66,12 @@ def main():
     expected = len(pages) if layout == "single" else len(pages) // 2
     check(0, "页数", len(doc) == expected, f"PDF={len(doc)} 期望={expected}")
 
-    # 尺寸（仅单页版逐页校验）
+    # 尺寸（仅单页版逐页校验）。出血向四边扩展，期望尺寸为净尺寸加 2×bleed_mm
     if layout == "single":
         emw, emh = PAPERS.get(paper, (148, 210))
+        bleed = a.bleed if a.bleed is not None else float(cfg.get("bleed_mm", 0) or 0)
+        emw += 2 * bleed
+        emh += 2 * bleed
         for i, p in enumerate(doc):
             w = round(p.rect.width * 25.4 / 72)
             h = round(p.rect.height * 25.4 / 72)
