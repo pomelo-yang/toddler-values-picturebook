@@ -5,7 +5,7 @@ displayName: 婴幼儿培养绘本生成
 description: 生成 0-6 岁分龄培养绘本 PDF，插画加逐字汉语拼音，水彩为主融合水墨、油画、版画与连环画，资料参照国家智慧教育平台与学习强国，模糊需求提供参考选项。用户要求生成婴幼儿绘本、拼音读物、亲子共读 PDF、带拼音儿童故事书时使用。
 summary: 0-6 岁分龄绘本 PDF，多元混合画风、逐字拼音、角色一致性与全盘自检。
 agent_created: true
-version: 1.0.4
+version: 1.0.5
 author: WorkBuddy 用户
 license: MIT
 tags: [绘本, 婴幼儿, 拼音, PDF, 亲子共读, 水彩, 水墨, 0-6岁]
@@ -76,3 +76,11 @@ FAIL 清零方可交付。`--bleed` 与渲染时一致，默认取 config 的 `b
 ## 边界
 
 故事与发展依据为示意内容，非医疗建议，家长页须标注。选项库为官方依据整理的静态参考集，实时统计需另行接入数据源。
+
+## 演示效果
+
+工程车系列共读样例，按共读顺序排列。
+
+1. [工程车帮帮队](https://github.com/pomelo-yang/toddler-values-picturebook/blob/main/examples/%E5%B7%A5%E7%A8%8B%E8%BD%A6%E5%B8%AE%E5%B8%AE%E9%98%9F.pdf) 五车登场，建立角色图谱与协作框架
+2. [挖挖慢慢来](https://github.com/pomelo-yang/toddler-values-picturebook/blob/main/examples/%E6%8C%96%E6%8C%96%E6%85%A2%E6%85%A2%E6%9D%A5.pdf) 同一世界观聚焦单主角，收回到个人专注
+3. [系列合订版](https://github.com/pomelo-yang/toddler-values-picturebook/blob/main/examples/%E5%B7%A5%E7%A8%8B%E8%BD%A6%E7%B3%BB%E5%88%97-%E5%85%B1%E8%AF%BB%E7%89%88.pdf) 30 页，含 01/02 书签
