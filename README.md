@@ -1,16 +1,13 @@
 # 婴幼儿培养绘本生成 Skill
 
-<p align="center">
-  <img src="assets/icon.png" alt="图标" width="120">
-</p>
-
-根据主题生成插画加逐字汉语拼音的婴幼儿绘本 PDF。支持 A5 单页印刷版和 A4 对开版，内置角色一致性约束、家长页规则与交付前全盘自检。
-
-SkillHub 页面：https://skillhub.cn/skills/toddler-values-picturebook
+根据主题生成 0-6 岁插画加逐字汉语拼音的婴幼儿绘本 PDF。支持 A5 单页印刷版和 A4 对开版，插画以水彩为主并融合水墨、油画、版画与连环画，内置角色一致性约束、官方资料来源、模糊需求参考选项与交付前全盘自检。
 
 ## 能力
 
-- 覆盖 0 至 1 岁、1 至 3 岁、3 至 6 岁。主题含性格、言语、行为、道德、礼仪、智慧、情绪管理。
+- 细分 0-1、1-2、2-3、3-4、4-5、5-6 岁六档。主题含性格、言语、行为、道德、礼仪、智慧、情绪管理。
+- 插画多元混合：水彩为主（≥50%），古诗用留白水墨，风景人物用西式油画，民俗用版画，动作对话用连环画；各媒介对比度与线条强度向水彩主调靠拢，避免单页跳脱；排除日系漫画影响。
+- 资料参照国家智慧教育公共服务平台终身学习中心与学习强国，发展依据取国家卫健委、教育部正式文件。
+- 用户输入模糊时，基于官方选项库给出分龄、主题、画风等参考选项与待确认问题。
 - 单页版每页一图，文字浮在插图空白处，带白色描边保证可读，不设不透明底板。
 - 故事正文逐字注音。给家长的话、共读提示和发展依据默认不注音。
 - 角色设定图作为插图生成参考，降低跨页形象漂移风险。
@@ -50,16 +47,17 @@ python -m pip install pypinyin pymupdf
 
 ## 使用
 
-1. 复制 `assets/book-template.json` 为 `book.json`，替换标题、年龄段、主题和页面文字。
-2. 为每个角色生成设定图，存为 `art/<角色>设定_ref.jpg`。
-3. 生成每页插图，存为 `art/<img>.jpg`，生成时传入对应角色设定图。
-4. 渲染 SVG 与打印 HTML。
+1. 需求模糊时先跑 `python scripts/match_options.py --brief "<用户描述>"`，把参考选项交用户确认。
+2. 复制 `assets/book-template.json` 为 `book.json`，替换标题、年龄段、主题、来源和页面文字。
+3. 为每个角色生成设定图，存为 `art/<角色>设定_ref.jpg`。
+4. 生成逐页插画提示词 `python scripts/art_prompt.py --config book.json --out art_prompts.json`，按提示词生成插图存为 `art/<img>.jpg`，并传入对应角色设定图。
+5. 渲染 SVG 与打印 HTML。
 
 ```bash
 python scripts/render_book.py --config book.json --work out --layout single --paper A5 --bleed 3
 ```
 
-5. 用 Edge 导出 PDF。使用全新用户数据目录，导出前删除旧 PDF。
+6. 用 Edge 导出 PDF。使用全新用户数据目录，导出前删除旧 PDF。
 
 ```bash
 msedge --headless=new --disable-gpu --no-sandbox --allow-file-access-from-files \
@@ -68,7 +66,7 @@ msedge --headless=new --disable-gpu --no-sandbox --allow-file-access-from-files 
   file:///<abs-path>/out/print.html
 ```
 
-6. 全盘自检。FAIL 未清零不得交付。
+7. 全盘自检。FAIL 未清零不得交付。
 
 ```bash
 python scripts/selfcheck.py --config book.json --pdf <输出.pdf> --work out
@@ -83,8 +81,13 @@ CHANGELOG.md              版本变更
 install.md                一句话安装提示
 requirements.txt          Python 依赖
 assets/book-template.json 可直接复制的绘本数据模板
-assets/icon.png          技能图标
+assets/option-bank.json   模糊需求参考选项库
 references/data-schema.md 字段规范
+references/art-style.md   多元混合画风规范
+references/age-stages.md  0-6 岁分龄规范
+references/authoritative-sources.md 官方资料来源与版权边界
+scripts/match_options.py 模糊输入比对与选项生成
+scripts/art_prompt.py     逐页画风提示词生成
 scripts/render_book.py    SVG 与打印 HTML 渲染器
 scripts/selfcheck.py      PDF 全盘自检
 ```
