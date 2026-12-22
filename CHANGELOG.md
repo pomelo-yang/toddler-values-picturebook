@@ -1,5 +1,18 @@
 # 更新说明
 
+## 1.0.4
+
+- 新增多元混合画风的视觉协调硬约束。版画改用浅棕细刻线与淡套色，油画改用明亮薄涂与柔光，连环画避免浓黑勾边，水墨避免焦墨压重；各媒介对比度、线条强度与色温向水彩主调靠拢，避免单页跳脱。
+- `scripts/art_prompt.py` 同步加入通用协调句与负面词（禁墨黑粗线、高对比、深暗阴影）。
+- 修复 `scripts/match_options.py` 已命中字段仍反问的逻辑瑕疵。
+
+## 1.0.3
+
+- 插画升级为多元混合画风。以水彩为主（≥50%），融合水墨／国画（古诗配图、留白意境）、油画／西式画法（风景人物、排除日系漫画影响）、版画／木刻（民俗节庆）与连环画（线条简练、表情动作带故事感）。新增 `references/art-style.md`、`scripts/art_prompt.py` 与 `book.json` 的 `art_style`、`blank_zone`、`art_mix`、`characters` 字段。
+- 资料来源扩展至国家智慧教育公共服务平台终身学习中心（https://lifelong.smartedu.cn/home）与学习强国（https://www.xuexi.cn/），并保留国家卫健委、教育部正式文件作为发展依据基线。新增 `references/authoritative-sources.md` 与 `sources` 字段，明确版权与未核验标注规则。
+- 覆盖 0-6 岁全年龄段，细分为 0-1、1-2、2-3、3-4、4-5、5-6 六档，新增 `references/age-stages.md` 与 `age_band` 字段。
+- 新增模糊输入比对能力。基于官方依据整理 `assets/option-bank.json` 与 `scripts/match_options.py`，在用户表述模糊时输出带出处标注的参考选项与待确认问题。
+
 ## 1.0.2
 
 - 上下文 token 优化。SKILL.md 与 data-schema 去重精简，上下文加载量 3512 降至 2336 token（降 33.5%），触发词、硬约束、命令与字段完整保留。
